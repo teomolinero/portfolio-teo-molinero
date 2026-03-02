@@ -5,7 +5,7 @@
 
 <template>
 
-<h1>Diseño web y apps interactivas</h1>
+<h1>Home del proyecto</h1>
 
 
 </template>

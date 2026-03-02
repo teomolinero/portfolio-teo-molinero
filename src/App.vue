@@ -8,7 +8,7 @@ import { RouterView } from 'vue-router';
 <template>
   <main>   
     <RouterView />
-    <h1 >Porfolio Teo Molinero</h1>
+    
   </main>
 </template>
 
