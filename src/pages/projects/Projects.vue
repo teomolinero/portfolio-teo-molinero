@@ -46,7 +46,7 @@ const menuItems = [
     <main class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 pt-24 sm:px-6">
       <section class="relative w-fit max-w-full overflow-hidden rounded-2xl border border-black/10 shadow-[0_8px_26px_rgba(0,0,0,0.18)]">
         <img
-          src="/images/ira/mockupbuilding.jpg"
+          src="/images/ira/mockuptodo.jpg"
           alt="Mockup Building"
           class="h-auto w-auto max-w-full"
         />
