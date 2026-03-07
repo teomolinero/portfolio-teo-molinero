@@ -21,10 +21,12 @@ interface MenuItems {
 interface Props {
   items: MenuItems[]
   homeRoute: string
+  navClass?: string
 }
 
 withDefaults(defineProps<Props>(), {
   homeRoute: '/',
+  navClass: '',
 })
 
 const videreMenu = ref<boolean>(true)
@@ -58,7 +60,10 @@ onUnmounted(() => {
 
     <nav
       v-if="videreMenu"
-      class="fixed left-1/2 top-2 z-[100] flex w-[11rem] -translate-x-1/2 flex-col items-center justify-center gap-3 rounded-2xl bg-white/10 px-3 py-2 backdrop-blur-2xl sm:w-auto sm:max-w-[calc(100%-1rem)] sm:flex-row sm:rounded-full"
+      :class="[
+        'fixed left-1/2 top-2 z-[100] flex w-[11rem] -translate-x-1/2 flex-col items-center justify-center gap-3 rounded-2xl bg-white/10 px-3 py-2 backdrop-blur-2xl sm:w-auto sm:max-w-[calc(100%-1rem)] sm:flex-row sm:rounded-full',
+        navClass,
+      ]"
     >
       <RouterLink :to="homeRoute">
         <House class="h-8 w-8 rounded-md p-1 text-slate-700 transition-colors hover:bg-black/10 hover:text-black" />
@@ -74,7 +79,7 @@ onUnmounted(() => {
               <NavigationMenuLink
                 :class="[
                   navigationMenuTriggerStyle(),
-                  ' text-md uppercase tracking-[0.2em] bg-transparent text-slate-700 hover:bg-black/10 hover:text-black transition-all',
+                  'text-md bg-transparent text-slate-700 hover:bg-black/10 hover:text-black transition-all',
                 ]"
               >
                 {{ item.label }}

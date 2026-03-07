@@ -34,40 +34,37 @@ export const router = createRouter({
     {
       path: '/projects',
       name: 'projects',
-      component: Projects,
-      children: [
-        {
-          path: 'conecta',
-          name: 'projects-conecta',
-          component: ConectaProject
-        },
-        {
-          path: 'ira',
-          name: 'projects-ira',
-          component: IraProject
-        },
-        {
-          path: 'photos',
-          name: 'projects-photos',
-          component: PhotosProject
-        },
-        {
-          path: 'blender',
-          name: 'projects-blender',
-          component: BlenderProject
-        },
-        {
-          path: 'illustration',
-          name: 'projects-illustration',
-          component: IllustrationProject
-        },
-        {
-          path: 'mindtrip',
-          name: 'projects-mindtrip',
-          component: MindTripProject
-        }
-
-      ]
+      component: Projects
+    },
+    {
+      path: '/projects/conecta',
+      name: 'projects-conecta',
+      component: ConectaProject
+    },
+    {
+      path: '/projects/ira',
+      name: 'projects-ira',
+      component: IraProject
+    },
+    {
+      path: '/projects/photos',
+      name: 'projects-photos',
+      component: PhotosProject
+    },
+    {
+      path: '/projects/blender',
+      name: 'projects-blender',
+      component: BlenderProject
+    },
+    {
+      path: '/projects/illustration',
+      name: 'projects-illustration',
+      component: IllustrationProject
+    },
+    {
+      path: '/projects/mindtrip',
+      name: 'projects-mindtrip',
+      component: MindTripProject
     },
     {
       path: '/:pathMatch(.*)',
