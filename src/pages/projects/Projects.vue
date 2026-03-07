@@ -23,7 +23,7 @@ const mindtripIndex = ref(0)
 let mindtripInterval: number | null = null
 const router = useRouter()
 
-const goToProject = (routeName: 'projects-conecta' | 'projects-ira' | 'projects-illustration' | 'projects-mindtrip') => {
+const goToProject = (routeName: 'projects-conecta' | 'projects-ira' | 'projects-illustration' | 'projects-mindtrip' | 'projects-blender') => {
   router.push({ name: routeName })
 }
 
@@ -187,7 +187,9 @@ onUnmounted(() => {
         >
           <div class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-black/20"></div>
           <div class="pointer-events-none absolute inset-0 scale-125 opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0)_32%,rgba(0,0,0,0.82)_100%)]"></div>
-          <div class="relative z-20 flex min-h-[20rem] items-start p-6 sm:p-8">
+          <div class=" relative z-20 flex min-h-[20rem] items-start p-6 sm:p-8"
+           
+          >
             <div class="max-w-prose opacity-0 translate-y-2 transition-all duration-400 ease-out group-hover:translate-y-0 group-hover:opacity-100">
               
               <p class="project-small-text mt-2 max-w-prose text-slate-200">
@@ -201,7 +203,13 @@ onUnmounted(() => {
 
       <section id="modeling3d" class="rounded-2xl  bg-white p-8 text-left">
         <h2 class="section-title text-2xl text-slate-700">3D Modeling</h2>
-        <article class="group relative mt-5 min-h-[20rem] overflow-hidden rounded-xl border border-black/10 bg-[url('/images/blender/eseblack.png')] bg-cover bg-center">
+        <article
+          class="group relative mt-5 min-h-[20rem] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/blender/eseblack.png')] bg-cover bg-center"
+          role="button"
+          tabindex="0"
+          @click="goToProject('projects-blender')"
+          @keydown.enter.prevent="goToProject('projects-blender')"
+        >
           <div class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-black/20"></div>
           <div class="pointer-events-none absolute inset-0 scale-125 opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0)_32%,rgba(0,0,0,0.82)_100%)]"></div>
           <div class="relative z-20 flex min-h-[20rem] items-start p-6 sm:p-8">
