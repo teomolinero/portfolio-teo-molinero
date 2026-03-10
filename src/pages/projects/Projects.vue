@@ -2,7 +2,7 @@
 import Carousel from '@/components/Carousel.vue';
 import NavigatorPrimarius from '@/components/NavigatorPrimarius.vue'
 import { scrollToSection } from '@/utils/scrollToSection'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const photos = [ "bandera", "mockup1", "mockup2", "triptico", "triptico2"]
@@ -19,9 +19,66 @@ const mindtripPhotos = [
   'Render10.png',
   
 ]
+const photosCarouselImages = [
+  'IMG_1931.jpeg',
+  'IMG_1946.jpeg',
+  'IMG_1980.jpeg',
+  'IMG_2038.jpeg',
+  'IMG_2326.jpeg',
+  'IMG_2412.jpeg',
+  'IMG_2578.jpeg',
+  'IMG_2585.jpeg',
+  'IMG_2749.jpeg',
+  'IMG_2782.jpeg',
+  'IMG_2899.jpeg',
+  'IMG_2916.jpeg',
+  'IMG_3606.jpeg',
+  'IMG_3770.jpeg',
+  'IMG_3859.jpeg',
+  'IMG_4099.jpeg',
+  'IMG_4384.jpeg',
+  'IMG_4530.jpeg',
+  'IMG_4673.jpeg',
+  'IMG_4885.jpeg',
+  'IMG_4935.jpeg',
+  'IMG_5056.jpeg',
+  'IMG_5357.jpeg',
+  'IMG_5542.jpeg',
+  'IMG_5568.jpeg',
+  'IMG_5597.jpeg',
+  'IMG_5779.jpeg',
+  'IMG_5816.jpeg',
+  'IMG_5955.jpeg',
+  'IMG_5957.jpeg',
+  'IMG_6105.jpeg',
+  'IMG_6305 (1).jpeg',
+  'IMG_6305.jpeg',
+  'IMG_6447.jpeg'
+]
 const mindtripIndex = ref(0)
+const photosCarouselIndex = ref(0)
+const photosCarouselViewportRef = ref<HTMLElement | null>(null)
+const viewportWidth = ref(0)
+const photosSlideWidth = ref(0)
+const photosGap = 16
+const isPhotosCarouselTransitionEnabled = ref(true)
 let mindtripInterval: number | null = null
+let photosCarouselInterval: number | null = null
 const router = useRouter()
+
+const photosVisibleCount = computed(() => (viewportWidth.value >= 768 ? 3 : 1))
+
+const photosCarouselRenderedImages = computed(() =>
+  [...photosCarouselImages, ...photosCarouselImages.slice(0, photosVisibleCount.value)].map((image, index) => ({
+    key: `${image}-${index}`,
+    src: `/images/photos/${image}`,
+    alt: `Photo ${index + 1}`
+  }))
+)
+
+const photosTrackOffset = computed(
+  () => photosCarouselIndex.value * (photosSlideWidth.value + photosGap)
+)
 
 const goToProject = (routeName: 'projects-conecta' | 'projects-ira' | 'projects-illustration' | 'projects-mindtrip' | 'projects-blender') => {
   router.push({ name: routeName })
@@ -65,15 +122,53 @@ const menuItems = [
   },
 ]
 
+const updatePhotosCarouselMetrics = () => {
+  viewportWidth.value = window.innerWidth
+
+  const viewport = photosCarouselViewportRef.value
+  if (!viewport) return
+
+  photosSlideWidth.value =
+    (viewport.clientWidth - photosGap * (photosVisibleCount.value - 1)) / photosVisibleCount.value
+}
+
+const advancePhotosCarousel = () => {
+  isPhotosCarouselTransitionEnabled.value = true
+  photosCarouselIndex.value += 1
+}
+
+const onPhotosCarouselTransitionEnd = () => {
+  if (photosCarouselIndex.value < photosCarouselImages.length) return
+
+  isPhotosCarouselTransitionEnabled.value = false
+  photosCarouselIndex.value = 0
+
+  window.requestAnimationFrame(() => {
+    isPhotosCarouselTransitionEnabled.value = true
+  })
+}
+
 onMounted(() => {
+  updatePhotosCarouselMetrics()
+  window.addEventListener('resize', updatePhotosCarouselMetrics)
+
   mindtripInterval = window.setInterval(() => {
     mindtripIndex.value = (mindtripIndex.value + 1) % mindtripPhotos.length
   }, 2600)
+
+  photosCarouselInterval = window.setInterval(() => {
+    advancePhotosCarousel()
+  }, 2400)
 })
 
 onUnmounted(() => {
+  window.removeEventListener('resize', updatePhotosCarouselMetrics)
+
   if (mindtripInterval !== null) {
     window.clearInterval(mindtripInterval)
+  }
+  if (photosCarouselInterval !== null) {
+    window.clearInterval(photosCarouselInterval)
   }
 })
 </script>
@@ -255,16 +350,46 @@ onUnmounted(() => {
 
       <section id="photos" class="rounded-2xl  bg-white p-8 text-left">
         <h2 class="section-title text-2xl text-slate-700">Photos</h2>
-        <div class="mt-5 grid gap-5 md:grid-cols-3">
-          <article class="rounded-xl bg-black/5 p-5">
-            <p class="project-small-text text-slate-700">Bloque foto 1 (carrusel de tres imágenes)</p>
-          </article>
-          <article class="rounded-xl bg-black/5 p-5">
-            <p class="project-small-text text-slate-700">Bloque foto 2</p>
-          </article>
-          <article class="rounded-xl bg-black/5 p-5">
-            <p class="project-small-text text-slate-700">Bloque foto 3</p>
-          </article>
+        <div class="mt-5 rounded-2xl bg-black/[0.04] p-4 sm:p-5">
+          <div
+            ref="photosCarouselViewportRef"
+            class="overflow-hidden"
+          >
+            <div
+              class="flex will-change-transform"
+              :style="{
+                gap: `${photosGap}px`,
+                transform: `translate3d(-${photosTrackOffset}px, 0, 0)`,
+                transition: isPhotosCarouselTransitionEnabled ? 'transform 800ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none'
+              }"
+              @transitionend="onPhotosCarouselTransitionEnd"
+            >
+              <article
+                v-for="photo in photosCarouselRenderedImages"
+                :key="photo.key"
+                class="relative shrink-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_10px_24px_rgba(0,0,0,0.08)]"
+                :style="{
+                  width: `${photosSlideWidth}px`
+                }"
+              >
+                <div class="relative aspect-[4/3] w-full overflow-hidden">
+                  <img
+                    :src="photo.src"
+                    :alt="photo.alt"
+                    class="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-center">
+            <RouterLink
+              :to="{ name: 'projects-photos' }"
+              class="project-small-text inline-flex items-center justify-center rounded-md border border-black/15 bg-[#f5f1e8]/90 px-5 py-2 text-sm text-slate-800 backdrop-blur transition-colors hover:bg-[#f5f1e8]"
+            >
+              View more
+            </RouterLink>
+          </div>
         </div>
       </section>
     </main>
@@ -349,4 +474,5 @@ onUnmounted(() => {
 .mindtrip-fade-leave-active .mindtrip-fade-tint {
   opacity: 1;
 }
+
 </style>

@@ -93,18 +93,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative min-h-screen bg-white flex flex-col">
-    <img
-      src="/images/Mindtrip.png"
-      alt="Mindtrip"
-      class="mindtrip-logo absolute left-0 top-0 z-20 block h-auto w-[clamp(12rem,22vw,22rem)]"
-    />
-
     <RouterLink
       :to="{ name: 'projects' }"
-      class="home-link absolute right-0 top-0 z-20"
+      class="absolute left-0 top-0 z-20 block"
       @pointerdown.stop
     >
-      home
+      <img
+        src="/images/Mindtrip.png"
+        alt="Mindtrip"
+        class="mindtrip-logo block h-auto w-[clamp(12rem,22vw,22rem)]"
+      />
     </RouterLink>
 
     <section class="w-full pt-[clamp(4.8rem,8vw,7.6rem)]">
@@ -168,14 +166,6 @@ onBeforeUnmount(() => {
   font-family: 'NeueHaasGrotText65';
   src: url('/fonts/neuehaasgrottext-65medium-trial.otf') format('opentype');
   font-display: swap;
-}
-
-.home-link {
-  font-family: 'NeueHaasGrotText65', sans-serif;
-  font-size: clamp(1rem, 1.1vw, 1.3rem);
-  line-height: 1;
-  padding: 0.45rem 0.6rem;
-  text-transform: lowercase;
 }
 
 .project-small-text {

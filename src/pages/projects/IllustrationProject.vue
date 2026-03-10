@@ -29,13 +29,13 @@ const illustrationImages = [
 ]
 
 const tileLayout = [
-  { left: 60, top: 60, width: 980, height: 650 },
-  { left: 1080, top: 60, width: 860, height: 590 },
-  { left: 1980, top: 60, width: 940, height: 680 },
-  { left: 60, top: 740, width: 900, height: 700 },
-  { left: 1000, top: 740, width: 980, height: 640 },
-  { left: 2020, top: 740, width: 900, height: 620 },
-  { left: 1120, top: 1470, width: 1100, height: 720 }
+  { left: 70, top: 110, width: 500, height: 666 },
+  { left: 600, top: 55, width: 470, height: 666 },
+  { left: 520, top: 790, width: 490, height: 666 },
+  { left: 1100, top: 95, width: 471, height: 666 },
+  { left: 2020, top: 790, width: 471, height: 666 },
+  { left: 1605, top: 60, width: 500, height: 666 },
+  { left: 1040, top: 790, width: 948, height: 666 }
 ]
 
 const mapWidth = computed(() => Math.max(...tileLayout.map((tile) => tile.left + tile.width)) + 80)
@@ -63,6 +63,12 @@ const mapTiles = computed(() => {
 })
 
 const openImagePopover = (tile: { src: string; alt: string }) => {
+  const el = viewportRef.value
+  if (el && pointerId !== null && el.hasPointerCapture(pointerId)) {
+    el.releasePointerCapture(pointerId)
+  }
+  isDragging.value = false
+  pointerId = null
   selectedImage.value = { src: tile.src, alt: tile.alt }
 }
 
@@ -83,6 +89,7 @@ const updateViewport = () => {
 }
 
 const onMouseMove = (event: MouseEvent) => {
+  if (selectedImage.value) return
   if (isDragging.value) return
   const el = viewportRef.value
   if (!el) return
@@ -96,6 +103,7 @@ const onMouseMove = (event: MouseEvent) => {
 }
 
 const onPointerDown = (event: PointerEvent) => {
+  if (selectedImage.value) return
   const el = viewportRef.value
   if (!el) return
 
@@ -109,6 +117,7 @@ const onPointerDown = (event: PointerEvent) => {
 }
 
 const onPointerMove = (event: PointerEvent) => {
+  if (selectedImage.value) return
   if (!isDragging.value || pointerId !== event.pointerId) return
   const dx = event.clientX - dragStartX
   const dy = event.clientY - dragStartY
@@ -118,6 +127,11 @@ const onPointerMove = (event: PointerEvent) => {
 }
 
 const endPointerDrag = (event: PointerEvent) => {
+  if (selectedImage.value) {
+    isDragging.value = false
+    pointerId = null
+    return
+  }
   const el = viewportRef.value
   if (!el || pointerId !== event.pointerId) return
   if (el.hasPointerCapture(event.pointerId)) {
@@ -157,14 +171,6 @@ onUnmounted(() => {
     @pointerup="endPointerDrag"
     @pointercancel="endPointerDrag"
   >
-    <RouterLink
-      :to="{ name: 'projects' }"
-      class="home-link absolute left-0 top-0 z-20"
-      @pointerdown.stop
-    >
-      home
-    </RouterLink>
-
     <div
       class="absolute inset-0 z-0 overflow-hidden"
       :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
@@ -180,7 +186,7 @@ onUnmounted(() => {
         <article
           v-for="tile in mapTiles"
           :key="tile.id"
-          class="map-tile absolute cursor-zoom-in"
+          class="map-tile group absolute cursor-zoom-in"
           :style="{
             left: `${tile.left}px`,
             top: `${tile.top}px`,
@@ -190,7 +196,11 @@ onUnmounted(() => {
           @pointerdown.stop
           @click.stop="openImagePopover(tile)"
         >
-          <img :src="tile.src" :alt="tile.alt" class="block h-full w-full object-contain" />
+          <img
+            :src="tile.src"
+            :alt="tile.alt"
+            class="illustration-tile-image block h-full w-full object-contain"
+          />
         </article>
       </div>
     </div>
@@ -198,21 +208,29 @@ onUnmounted(() => {
     <div
       v-if="selectedImage"
       class="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4 py-4"
-      @click="closeImagePopover"
+      @pointerdown.stop
+      @click.self="closeImagePopover"
     >
       <img
         :src="selectedImage.src"
         :alt="selectedImage.alt"
         class="max-h-[80vh] max-w-[80vw] object-contain"
+        @click.stop="closeImagePopover"
       >
     </div>
 
-    <main class="relative z-10 flex-1 flex items-end justify-start p-0 m-0">
-      <img
-        src="/images/ILLUSTRATION-01.png"
-        alt="Illustration"
-        class="block h-auto w-[clamp(20rem,52vw,56rem)]"
-      />
+    <main class="relative z-10 flex-1 pointer-events-none flex items-end justify-start p-0 m-0">
+      <RouterLink
+        :to="{ name: 'projects' }"
+        class="pointer-events-auto block"
+        @pointerdown.stop
+      >
+        <img
+          src="/images/ILLUSTRATION-01.png"
+          alt="Illustration"
+          class="block h-auto w-[clamp(20rem,52vw,56rem)]"
+        />
+      </RouterLink>
     </main>
 
     <footer class="relative z-10 bg-black px-3 py-5 text-white sm:px-4">
@@ -241,22 +259,25 @@ onUnmounted(() => {
   font-family: 'NeueHaasGrotText65', sans-serif;
 }
 
-.home-link {
-  font-family: 'NeueHaasGrotText65', sans-serif;
-  font-size: clamp(1rem, 1.1vw, 1.3rem);
-  line-height: 1;
-  padding: 0.45rem 0.6rem;
-  text-transform: lowercase;
-}
-
 .map-surface {
   filter: none;
 }
 
 .map-tile {
-  overflow: visible;
+  position: absolute;
+  overflow: hidden;
   border: none;
   box-shadow: none;
   background: none;
+}
+
+.illustration-tile-image {
+  transition: filter 0.3s ease;
+}
+
+.group:hover .illustration-tile-image {
+  filter:
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.55))
+    drop-shadow(0 0 28px rgba(255, 239, 184, 0.38));
 }
 </style>

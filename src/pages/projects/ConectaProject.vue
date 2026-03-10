@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
           <div
             v-for="item in row.items"
             :key="item.src"
-            class="shrink-0 overflow-hidden cursor-zoom-in"
+            class="group relative shrink-0 overflow-hidden cursor-zoom-in"
             :style="{ width: `${item.width}px` }"
             @click="openImagePopover(item)"
           >
@@ -119,6 +119,10 @@ onBeforeUnmount(() => {
               :alt="item.alt"
               class="block h-full w-full"
             >
+            <span
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              style="background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 1%, rgba(0, 0, 0, 0.28) 100%);"
+            ></span>
           </div>
         </div>
       </div>
