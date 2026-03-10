@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { Undo2 } from 'lucide-vue-next';
 
 const viewportRef = ref<HTMLElement | null>(null)
 const viewportWidth = ref(0)
@@ -171,6 +172,13 @@ onUnmounted(() => {
     @pointerup="endPointerDrag"
     @pointercancel="endPointerDrag"
   >
+    <RouterLink
+      :to="{ name: 'projects' }"
+      class="absolute right-4 top-4 z-30 inline-flex"
+      aria-label="Volver a Projects"
+    >
+      <Undo2 class="h-7 w-7 text-black" />
+    </RouterLink>
     <div
       class="absolute inset-0 z-0 overflow-hidden"
       :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"

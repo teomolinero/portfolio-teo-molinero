@@ -4,6 +4,7 @@ import NavigatorPrimarius from '@/components/NavigatorPrimarius.vue'
 import { scrollToSection } from '@/utils/scrollToSection'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { Undo2 } from 'lucide-vue-next';
 
 const photos = [ "bandera", "mockup1", "mockup2", "triptico", "triptico2"]
 const mindtripPhotos = [

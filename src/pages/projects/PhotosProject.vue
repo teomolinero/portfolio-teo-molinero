@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { Undo2 } from 'lucide-vue-next';
 
 const galleryRef = ref<HTMLElement | null>(null)
 const galleryWidth = ref(0)
@@ -115,7 +116,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="flex justify-start overflow-hidden bg-white p-0 m-0">
+  <section class="relative flex justify-start overflow-hidden bg-white p-0 m-0">
+    <RouterLink
+      :to="{ name: 'projects' }"
+      class="absolute right-4 top-4 z-30 inline-flex"
+      aria-label="Volver a Projects"
+    >
+      <Undo2 class="h-7 w-7 text-black" />
+    </RouterLink>
     <RouterLink :to="{ name: 'projects' }" class="z-20 inline-block">
       <img
         src="/images/Photos-01.png"

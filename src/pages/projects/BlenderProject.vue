@@ -1,5 +1,6 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { Undo2 } from 'lucide-vue-next';
 
 const showCarousel = ref(false)
 const viewportRef = ref<HTMLElement | null>(null)
@@ -154,7 +155,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-black text-white flex flex-col">
+  <div class="relative min-h-screen bg-black text-white flex flex-col">
+    <RouterLink
+      :to="{ name: 'projects' }"
+      class="absolute right-4 top-4 z-30 inline-flex"
+      aria-label="Volver a Projects"
+    >
+      <Undo2 class="h-7 w-7 text-white" />
+    </RouterLink>
     <section class="w-full p-0 m-0">
       <RouterLink :to="{ name: 'projects' }" class="inline-block">
         <img
@@ -166,15 +174,18 @@ onMounted(() => {
     </section>
 
     <section v-if="!showCarousel" class="flex-1 flex items-center justify-center px-4">
-      <h1
-        class="modeling-title text-center text-white cursor-pointer"
-        role="button"
-        tabindex="0"
-        @click="openCarousel"
-        @keydown.enter.prevent="openCarousel"
-      >
-        Hard surface modeling: Blender
-      </h1>
+      <div class="text-center text-white">
+        <h1 class="font-['NeueHaasGrotText65'] text-[clamp(1.6rem,3.2vw,3rem)] leading-[1.1]">
+          Hard surface modeling: Blender
+        </h1>
+        <button
+          class="mt-12 px-4 py-2 text-[clamp(0.85rem,1.2vw,1rem)] uppercase tracking-[0.04em] font-['NeueHaasGrotText65'] transition-colors hover:bg-white/20"
+          type="button"
+          @click="openCarousel"
+        >
+          ¡Haz click­ para ver los proyectos!
+        </button>
+      </div>
     </section>
 
     <section v-else class="flex-1 flex items-center justify-center px-0 py-6">
@@ -236,9 +247,4 @@ onMounted(() => {
   font-family: 'NeueHaasGrotText65', sans-serif;
 }
 
-.modeling-title {
-  font-family: 'NeueHaasGrotText65', sans-serif;
-  font-size: clamp(1.6rem, 3.2vw, 3rem);
-  line-height: 1.1;
-}
 </style>

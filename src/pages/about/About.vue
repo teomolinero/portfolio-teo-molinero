@@ -1,11 +1,26 @@
 ﻿<script setup lang="ts">
 
+import { Undo2 } from 'lucide-vue-next';
+
 </script>
 
 <template>
     <div>
         <section class="relative min-h-screen bg-[url('/images/aboutimagenresize.jpg')] bg-cover bg-center bg-no-repeat">
-            <img class="absolute top-0 left-0 w-[144px] h-auto block z-10" src="/images/AboutWhite-02.png" alt="About" />
+            <RouterLink
+                :to="{ name: 'home' }"
+                class="absolute top-0 left-0 z-10 inline-flex"
+                aria-label="Ir a Home"
+            >
+                <img class="w-[144px] h-auto block" src="/images/AboutWhite-02.png" alt="About" />
+            </RouterLink>
+            <RouterLink
+                :to="{ name: 'home' }"
+                class="absolute right-4 top-4 z-20 inline-flex"
+                aria-label="Volver a Home"
+            >
+                <Undo2 class="h-7 w-7 text-white" />
+            </RouterLink>
             <img class="absolute bottom-0 right-0 w-[360px] sm:w-[440px] md:w-[520px] h-auto block z-10" src="/images/AboutWhite-01.png" alt="Branding" />
         </section>
         <img class="block w-full h-auto" src="/images/MaquetacionAbout150ppp-01.png" alt="Maquetacion About" />
