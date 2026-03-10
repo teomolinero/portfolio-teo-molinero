@@ -182,8 +182,8 @@ onUnmounted(() => {
   <div class="min-h-screen bg-white text-slate-800">
     <NavigatorPrimarius :items="menuItems" home-route="/" nav-class="projects-menu-font" />
 
-    <main class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 pt-24 sm:px-6">
-      <section class="relative w-fit max-w-full overflow-hidden rounded-2xl border border-black/10 shadow-[0_8px_26px_rgba(0,0,0,0.18)]">
+    <main class="flex w-full flex-col gap-10 px-0 pb-16 pt-0">
+      <section class="relative w-full overflow-hidden rounded-none border border-black/10 shadow-[0_8px_26px_rgba(0,0,0,0.18)]">
         <img
           src="/images/ira/mockuptodo.jpg"
           alt="Mockup Building"
@@ -192,18 +192,20 @@ onUnmounted(() => {
         <div class="absolute inset-0 bg-black/25"></div>
         <div class="absolute bottom-0 left-0 w-full p-6 text-left sm:p-8">
           <img
-            src="/images/home/Proyectos-07.png"
+            src="/images/proyectos.png"
             alt="Proyectos"
-            class="h-auto w-[clamp(11rem,32vw,22rem)]"
+            class="h-auto w-[clamp(22rem,64vw,44rem)]"
           />
         </div>
       </section>
 
-      <section id="conecta" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">Conecta Generaciones 2026</h2>
+      <section id="conecta" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">Conecta Generaciones 2026</h2>
+        </div>
         <div class="mt-5 grid gap-5 md:grid-cols-2">
           <article
-            class="cursor-pointer rounded-xl bg-black/5 p-5"
+            class="cursor-pointer rounded-none"
             role="button"
             tabindex="0"
             @click="goToProject('projects-conecta')"
@@ -218,12 +220,11 @@ onUnmounted(() => {
               
             </div>
           </article>
-          <article class="relative rounded-xl bg-black/[0.04] p-5">
-            
+          <article class="relative rounded-none px-4 pb-8 sm:px-6">
             <p class="project-small-text text-md pb-14 font-light">Proyecto transversal realizado en grupo con el objetivo de generar una campaña publicitaria de carácter intergeneracional. Conectar generaciones a través de emociones busca visibilizar aquello que nos une, combatiendo la errónea creencia de que la edad es una barrera infranqueable.
             <span>Síguenos en Instagram para más contenido: @conectar_2026</span></p>
             <button
-              class="project-small-text absolute bottom-4 right-4 z-10 rounded-md border border-black/15 bg-[#f5f1e8]/90 px-4 py-2 text-sm text-slate-800 backdrop-blur transition-colors hover:bg-[#f5f1e8]"
+              class="project-small-text absolute bottom-4 right-4 z-10 rounded-none border border-black/15 bg-[#f5f1e8]/90 px-4 py-2 text-sm text-slate-800 backdrop-blur transition-colors hover:bg-[#f5f1e8]"
               @click="goToProject('projects-conecta')"
             >
               Ver más
@@ -232,11 +233,13 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <section id="design" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">Design</h2>
+      <section id="design" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">Design</h2>
+        </div>
         <div class="mt-5 grid gap-5 lg:grid-cols-3">
           <article
-            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/ira/gusanodef.jpg')] bg-cover bg-center"
+            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-none border border-black/10 bg-[url('/images/ira/gusanodef.jpg')] bg-cover bg-center"
             role="button"
             tabindex="0"
             @click="goToProject('projects-ira')"
@@ -248,7 +251,7 @@ onUnmounted(() => {
             </div>
           </article>
           <article
-            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/ira/crefaddefblack.jpg')] bg-cover bg-center"
+            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-none border border-black/10 bg-[url('/images/ira/crefaddefblack.jpg')] bg-cover bg-center"
             role="button"
             tabindex="0"
             @click="goToIraSection('#crefad')"
@@ -260,7 +263,7 @@ onUnmounted(() => {
             </div>
           </article>
           <article
-            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/ira/mintonette.jpg')] bg-cover bg-center"
+            class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-none border border-black/10 bg-[url('/images/ira/mintonette.jpg')] bg-cover bg-center"
             role="button"
             tabindex="0"
             @click="goToIraSection('#conqueridor')"
@@ -276,10 +279,12 @@ onUnmounted(() => {
         
       </section>
 
-      <section id="illustrations" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">Illustrations</h2>
+      <section id="illustrations" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">Illustrations</h2>
+        </div>
         <article
-          class="group relative mt-5 min-h-[20rem] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/illustration/locoverde.jpg')] bg-cover bg-center"
+          class="group relative mt-5 min-h-[20rem] cursor-pointer overflow-hidden rounded-none border border-black/10 bg-[url('/images/illustration/locoverde.jpg')] bg-cover bg-center"
           role="button"
           tabindex="0"
           @click="goToProject('projects-illustration')"
@@ -301,10 +306,12 @@ onUnmounted(() => {
         </article>
       </section>
 
-      <section id="modeling3d" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">3D Modeling</h2>
+      <section id="modeling3d" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">3D Modeling</h2>
+        </div>
         <article
-          class="group relative mt-5 min-h-[20rem] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/blender/eseblack.png')] bg-cover bg-center"
+          class="group relative mt-5 min-h-[20rem] cursor-pointer overflow-hidden rounded-none border border-black/10 bg-[url('/images/blender/eseblack.png')] bg-cover bg-center"
           role="button"
           tabindex="0"
           @click="goToProject('projects-blender')"
@@ -323,14 +330,16 @@ onUnmounted(() => {
         </article>
       </section>
 
-      <section id="mindtrip" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">MindTrip</h2>
+      <section id="mindtrip" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">MindTrip</h2>
+        </div>
         <div class="mt-5 grid gap-5 md:grid-cols-4">
-          <article class="h-full rounded-xl bg-black/5 p-5">
+          <article class="h-full rounded-none px-4 pb-8 sm:px-6">
             <p class="project-small-text mt-2 max-w-prose ">Proyecto transversal de carácter académico. Consiste en la realización de un juego de mesa enfocado en la expresión de emociones, el crecimiento personal y la concienciación acerca de la salud mental.</p>
           </article>
           <article
-            class="relative w-full cursor-pointer overflow-hidden rounded-xl md:col-span-3"
+            class="relative w-full cursor-pointer overflow-hidden rounded-none md:col-span-3"
             role="button"
             tabindex="0"
             @click="goToProject('projects-mindtrip')"
@@ -353,9 +362,11 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <section id="photos" class="rounded-2xl  bg-white p-8 text-left">
-        <h2 class="section-title text-2xl text-slate-700">Photos</h2>
-        <div class="mt-5 rounded-2xl bg-black/[0.04] p-4 sm:p-5">
+      <section id="photos" class="rounded-none bg-white text-left">
+        <div class="px-4 pt-8 sm:px-6">
+          <h2 class="section-title text-2xl text-slate-700">Photos</h2>
+        </div>
+        <div class="mt-5 rounded-none p-4 sm:p-5">
           <div
             ref="photosCarouselViewportRef"
             class="overflow-hidden"
@@ -372,7 +383,7 @@ onUnmounted(() => {
               <article
                 v-for="photo in photosCarouselRenderedImages"
                 :key="photo.key"
-                class="relative shrink-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_10px_24px_rgba(0,0,0,0.08)]"
+                class="relative shrink-0 overflow-hidden rounded-none border border-black/10 bg-white shadow-[0_10px_24px_rgba(0,0,0,0.08)]"
                 :style="{
                   width: `${photosSlideWidth}px`
                 }"
@@ -390,7 +401,7 @@ onUnmounted(() => {
           <div class="mt-6 flex justify-center">
             <RouterLink
               :to="{ name: 'projects-photos' }"
-              class="project-small-text inline-flex items-center justify-center rounded-md border border-black/15 bg-[#f5f1e8]/90 px-5 py-2 text-sm text-slate-800 backdrop-blur transition-colors hover:bg-[#f5f1e8]"
+              class="project-small-text inline-flex items-center justify-center rounded-none border border-black/15 bg-[#f5f1e8]/90 px-5 py-2 text-sm text-slate-800 backdrop-blur transition-colors hover:bg-[#f5f1e8]"
             >
               View more
             </RouterLink>

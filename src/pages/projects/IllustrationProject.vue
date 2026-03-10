@@ -176,6 +176,7 @@ onUnmounted(() => {
       :to="{ name: 'projects' }"
       class="absolute right-4 top-4 z-30 inline-flex"
       aria-label="Volver a Projects"
+      @pointerdown.stop
     >
       <Undo2 class="h-7 w-7 text-black" />
     </RouterLink>
