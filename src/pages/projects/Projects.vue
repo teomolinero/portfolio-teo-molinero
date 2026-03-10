@@ -84,6 +84,10 @@ const goToProject = (routeName: 'projects-conecta' | 'projects-ira' | 'projects-
   router.push({ name: routeName })
 }
 
+const goToIraSection = (hash: '#ira' | '#crefad' | '#conqueridor') => {
+  router.push({ name: 'projects-ira', hash })
+}
+
 const menuItems = [
   {
     label: 'Projects',
@@ -246,8 +250,8 @@ onUnmounted(() => {
             class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/ira/crefaddefblack.jpg')] bg-cover bg-center"
             role="button"
             tabindex="0"
-            @click="goToProject('projects-ira')"
-            @keydown.enter.prevent="goToProject('projects-ira')"
+            @click="goToIraSection('#crefad')"
+            @keydown.enter.prevent="goToIraSection('#crefad')"
           >
             <div class="absolute inset-x-0 bottom-0 z-10 h-full origin-bottom scale-y-0 border-t border-white/20 bg-white/10 backdrop-blur-2xl transition-transform duration-500 ease-out group-hover:scale-y-100"></div>
             <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
@@ -258,8 +262,8 @@ onUnmounted(() => {
             class="group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border border-black/10 bg-[url('/images/ira/mintonette.jpg')] bg-cover bg-center"
             role="button"
             tabindex="0"
-            @click="goToProject('projects-ira')"
-            @keydown.enter.prevent="goToProject('projects-ira')"
+            @click="goToIraSection('#conqueridor')"
+            @keydown.enter.prevent="goToIraSection('#conqueridor')"
           >
             <div class="absolute inset-x-0 bottom-0 z-10 h-full origin-bottom scale-y-0 border-t border-white/20 bg-white/10 backdrop-blur-2xl transition-transform duration-500 ease-out group-hover:scale-y-100"></div>
             <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
