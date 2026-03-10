@@ -9,6 +9,7 @@ const targetOffsetY = ref(0)
 const currentOffsetX = ref(0)
 const currentOffsetY = ref(0)
 const isDragging = ref(false)
+const selectedImage = ref<{ src: string; alt: string } | null>(null)
 
 let rafId: number | null = null
 let pointerId: number | null = null
@@ -27,8 +28,18 @@ const illustrationImages = [
   'yayoluz.png'
 ]
 
-const mapWidth = computed(() => 2100)
-const mapHeight = computed(() => 1450)
+const tileLayout = [
+  { left: 60, top: 60, width: 980, height: 650 },
+  { left: 1080, top: 60, width: 860, height: 590 },
+  { left: 1980, top: 60, width: 940, height: 680 },
+  { left: 60, top: 740, width: 900, height: 700 },
+  { left: 1000, top: 740, width: 980, height: 640 },
+  { left: 2020, top: 740, width: 900, height: 620 },
+  { left: 1120, top: 1470, width: 1100, height: 720 }
+]
+
+const mapWidth = computed(() => Math.max(...tileLayout.map((tile) => tile.left + tile.width)) + 80)
+const mapHeight = computed(() => Math.max(...tileLayout.map((tile) => tile.top + tile.height)) + 80)
 
 const maxOffsetX = computed(() => Math.max(0, mapWidth.value - viewportWidth.value))
 const maxOffsetY = computed(() => Math.max(0, mapHeight.value - viewportHeight.value))
@@ -36,22 +47,13 @@ const maxOffsetY = computed(() => Math.max(0, mapHeight.value - viewportHeight.v
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
 const mapTiles = computed(() => {
-  const layout = [
-    { left: 70, top: 70, width: 560, height: 370 },
-    { left: 650, top: 90, width: 500, height: 350 },
-    { left: 1170, top: 65, width: 580, height: 385 },
-    { left: 85, top: 465, width: 530, height: 360 },
-    { left: 635, top: 485, width: 510, height: 350 },
-    { left: 1165, top: 470, width: 560, height: 370 },
-    { left: 820, top: 870, width: 520, height: 340 }
-  ]
-
   return illustrationImages.map((image, i) => {
-    const slot = layout[i % layout.length] ?? { left: 0, top: 0, width: 0, height: 0 }
+    const slot = tileLayout[i % tileLayout.length] ?? { left: 0, top: 0, width: 0, height: 0 }
     const { left, top, width, height } = slot
     return {
       id: `${image}-${i}`,
       src: `/images/illustration/${image}`,
+      alt: `Illustration ${i + 1}`,
       left,
       top,
       width,
@@ -59,6 +61,14 @@ const mapTiles = computed(() => {
     }
   })
 })
+
+const openImagePopover = (tile: { src: string; alt: string }) => {
+  selectedImage.value = { src: tile.src, alt: tile.alt }
+}
+
+const closeImagePopover = () => {
+  selectedImage.value = null
+}
 
 const updateViewport = () => {
   const el = viewportRef.value
@@ -147,6 +157,14 @@ onUnmounted(() => {
     @pointerup="endPointerDrag"
     @pointercancel="endPointerDrag"
   >
+    <RouterLink
+      :to="{ name: 'projects' }"
+      class="home-link absolute left-0 top-0 z-20"
+      @pointerdown.stop
+    >
+      home
+    </RouterLink>
+
     <div
       class="absolute inset-0 z-0 overflow-hidden"
       :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
@@ -162,17 +180,31 @@ onUnmounted(() => {
         <article
           v-for="tile in mapTiles"
           :key="tile.id"
-          class="map-tile absolute"
+          class="map-tile absolute cursor-zoom-in"
           :style="{
             left: `${tile.left}px`,
             top: `${tile.top}px`,
             width: `${tile.width}px`,
             height: `${tile.height}px`
           }"
+          @pointerdown.stop
+          @click.stop="openImagePopover(tile)"
         >
-          <img :src="tile.src" alt="" class="block h-full w-full object-contain" />
+          <img :src="tile.src" :alt="tile.alt" class="block h-full w-full object-contain" />
         </article>
       </div>
+    </div>
+
+    <div
+      v-if="selectedImage"
+      class="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4 py-4"
+      @click="closeImagePopover"
+    >
+      <img
+        :src="selectedImage.src"
+        :alt="selectedImage.alt"
+        class="max-h-[80vh] max-w-[80vw] object-contain"
+      >
     </div>
 
     <main class="relative z-10 flex-1 flex items-end justify-start p-0 m-0">
@@ -207,6 +239,14 @@ onUnmounted(() => {
 
 .project-small-text {
   font-family: 'NeueHaasGrotText65', sans-serif;
+}
+
+.home-link {
+  font-family: 'NeueHaasGrotText65', sans-serif;
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+  line-height: 1;
+  padding: 0.45rem 0.6rem;
+  text-transform: lowercase;
 }
 
 .map-surface {

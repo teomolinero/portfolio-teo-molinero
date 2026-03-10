@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const galleryRef = ref(null)
 const galleryWidth = ref(0)
+const selectedImage = ref(null)
 
 const galleryImages = [
   { src: '/images/conecta/amar.jpg', alt: 'Conecta mural amar' },
@@ -67,6 +68,14 @@ const preloadRatios = () => {
   })
 }
 
+const openImagePopover = (item) => {
+  selectedImage.value = item
+}
+
+const closeImagePopover = () => {
+  selectedImage.value = null
+}
+
 onMounted(() => {
   updateGalleryWidth()
   preloadRatios()
@@ -101,8 +110,9 @@ onBeforeUnmount(() => {
           <div
             v-for="item in row.items"
             :key="item.src"
-            class="shrink-0 overflow-hidden"
+            class="shrink-0 overflow-hidden cursor-zoom-in"
             :style="{ width: `${item.width}px` }"
+            @click="openImagePopover(item)"
           >
             <img
               :src="item.src"
@@ -131,6 +141,18 @@ onBeforeUnmount(() => {
           Brutaru, Isabel García.
         </p>
       </aside>
+    </div>
+
+    <div
+      v-if="selectedImage"
+      class="fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4 py-4"
+      @click="closeImagePopover"
+    >
+      <img
+        :src="selectedImage.src"
+        :alt="selectedImage.alt"
+        class="max-h-[80vh] max-w-[80vw] object-contain"
+      >
     </div>
   </section>
 
