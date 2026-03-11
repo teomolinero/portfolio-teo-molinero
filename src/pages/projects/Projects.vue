@@ -183,11 +183,11 @@ onUnmounted(() => {
     <NavigatorPrimarius :items="menuItems" home-route="/" nav-class="projects-menu-font" />
 
     <main class="flex w-full flex-col gap-10 px-0 pb-16 pt-0">
-      <section class="relative w-full overflow-hidden rounded-none border border-black/10 shadow-[0_8px_26px_rgba(0,0,0,0.18)]">
+      <section class="relative h-screen w-full overflow-hidden rounded-none border border-black/10 shadow-[0_8px_26px_rgba(0,0,0,0.18)]">
         <img
           src="/images/ira/mockuptodo.jpg"
           alt="Mockup Building"
-          class="h-auto w-auto max-w-full"
+          class="h-full w-full object-cover"
         />
         <div class="absolute inset-0 bg-black/25"></div>
         <div class="absolute bottom-0 left-0 w-full p-6 text-left sm:p-8">
